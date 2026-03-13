@@ -1,0 +1,161 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Bank - Donor Dashboard</title>
+  <link rel="stylesheet" href="./assets/css/index.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-y: auto;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .card-text {
+        color: #333;
+    }
+
+    .card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  margin: 10px;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+    button {
+      background-color: #4caf50;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+      transform: scale(1.05);
+    }
+
+    ul {
+      padding-left: 0;
+      list-style: none;
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    li {
+        color: #333;
+        margin-bottom: 5px;
+        padding: 5px 0;
+    }
+
+    /* Language dropdown */
+    #langSelect{
+      position:absolute;
+      top:20px;
+      right:20px;
+      padding:6px 10px;
+      border-radius:6px;
+      border:none;
+    }
+  </style>
+</head>
+
+<body class="section hero" style="background-image: url('https://t3.ftcdn.net/jpg/03/09/20/22/240_F_309202280_CgsWoCAdLBe9INBvdwBKUkpaLEP4XNLa.jpg');">
+
+  <!-- Language Selector -->
+  <select id="langSelect" onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="te">Telugu</option>
+  </select>
+
+  <h1 id="welcomeTitle" class="headline-md hero-title">Welcome, Donor!</h1>
+
+  <div id="donorActions" class="card">
+    <h2 id="actionTitle" class="card-text">Donor Actions</h2>
+    <button id="donateBtn" onclick="donateBlood()">Donate Blood</button>
+  </div>
+
+  <div id="donationDetails" class="card">
+    <h2 id="donationTitle" class="card-text">Donation Details</h2>
+    <ul id="donationDetailsList">
+      <!-- filled dynamically -->
+    </ul>
+  </div>
+
+  <div id="donorData" class="card">
+    <h2 id="infoTitle" class="card-text">Your Info</h2>
+    <p id="donorInfo" class="card-text"></p>
+  </div>
+
+  <!-- Language Script -->
+  <script>
+    const langData={
+      en:{
+        welcome:"Welcome, Donor!",
+        actions:"Donor Actions",
+        donate:"Donate Blood",
+        details:"Donation Details",
+        info:"Your Info"
+      },
+      hi:{
+        welcome:"स्वागत है, डोनर!",
+        actions:"डोनर कार्य",
+        donate:"रक्त दान करें",
+        details:"दान विवरण",
+        info:"आपकी जानकारी"
+      },
+      te:{
+        welcome:"స్వాగతం దాత!",
+        actions:"దాత చర్యలు",
+        donate:"రక్తం దానం చేయండి",
+        details:"దానం వివరాలు",
+        info:"మీ సమాచారం"
+      }
+    };
+
+    function changeLanguage(lang){
+      document.getElementById("welcomeTitle").innerText=langData[lang].welcome;
+      document.getElementById("actionTitle").innerText=langData[lang].actions;
+      document.getElementById("donateBtn").innerText=langData[lang].donate;
+      document.getElementById("donationTitle").innerText=langData[lang].details;
+      document.getElementById("infoTitle").innerText=langData[lang].info;
+    }
+  </script>
+
+  <!-- Load Web3 & App Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

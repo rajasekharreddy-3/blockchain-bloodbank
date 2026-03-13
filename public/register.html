@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blood Bank Management System - User Registration</title>
+<link rel="stylesheet" href="./assets/css/index.css" />
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f0f0f0;
+margin: 0;
+padding: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+#userRegistrationForm {
+background-color: #fff;
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+width: 300px;
+}
+
+h1 { text-align: center; color: #333; }
+
+label { display: block; margin-bottom: 10px; color: #555; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+width: 100%;
+padding: 8px;
+margin-bottom: 15px;
+border: 1px solid #ccc;
+border-radius: 5px;
+box-sizing: border-box;
+}
+
+button {
+width: 100%;
+padding: 10px;
+background-color: #4caf50;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+button:hover { background-color: #45a049; }
+
+#langSelect{
+position:absolute;
+top:15px;
+right:15px;
+padding:3px 6px;
+border-radius:5px;
+border:none;
+font-size:12px;
+width:90px;
+height:28px;
+}
+</style>
+</head>
+
+<body class="section hero" style="
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+gap:5px;
+background-image:url('https://t3.ftcdn.net/jpg/03/50/10/28/240_F_350102864_ERe5KaBINNUBTN1zgtb3DmL9MAUKeKwi.jpg');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;">
+
+<select id="langSelect" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+<option value="te">Telugu</option>
+</select>
+
+<h1 id="title" style="color: rgb(12, 1, 1)" class="headline-md hero-title">
+User Registration
+</h1>
+
+<form id="userRegistrationForm" style="padding: 20px">
+<label id="nameLabel" for="userName">Name:</label>
+<input style="border: 1px solid black" type="text" id="userName" required />
+
+<label id="emailLabel" for="email">Email:</label>
+<input style="border: 1px solid black" type="email" id="email" required />
+
+<label id="passwordLabel" for="password">Password:</label>
+<input style="border: 1px solid black" type="password" id="password" required />
+
+<label id="confirmPasswordLabel" for="confirmPassword">Confirm Password:</label>
+<input style="border: 1px solid black" type="password" id="confirmPassword" required />
+
+<label id="typeLabel" for="userType">User Type:</label>
+<select style="border: 1px solid black" id="userType" required>
+<option value="Donor" id="donorOption">Donor</option>
+<option value="Patient" id="patientOption">Patient</option>
+</select>
+<label id="cityLabel" for="location">Your City:</label>
+<input type="text" id="location" placeholder="Enter your city" required>
+
+
+<label id="bloodLabel" for="bloodType">Blood Type:</label>
+<select style="border: 1px solid black" id="bloodType" required>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+
+<!-- wallet label multilingual added -->
+<label id="walletLabel" for="walletAddress">MetaMask Address:</label>
+<input style="border: 1px solid black" type="text" id="walletAddress" placeholder="Enter MetaMask Wallet Address" required />
+
+<div style="display: flex; flex-direction: column; gap: 5px">
+<button id="registerDonorBtn" class="btn has-before title-lg"
+style="background-color: var(--midnight-green); justify-content: center;"
+type="button" onclick="registerDonor()">
+Register as Donor
+</button>
+
+<button id="registerPatientBtn" class="btn has-before title-lg"
+style="background-color: var(--midnight-green); justify-content: center;"
+type="button" onclick="registerPatient()">
+Register as Patient
+</button>
+</div>
+</form>
+
+<script>
+const langData={
+en:{
+title:"User Registration",
+name:"Name:",
+email:"Email:",
+password:"Password:",
+confirmPassword:"Confirm Password:",
+type:"User Type:",
+donor:"Donor",
+patient:"Patient",
+city:"Your City:",
+blood:"Blood Type:",
+wallet:"MetaMask Address:",
+regDonor:"Register as Donor",
+regPatient:"Register as Patient"
+},
+hi:{
+title:"उपयोगकर्ता पंजीकरण",
+name:"नाम:",
+email:"ईमेल:",
+password:"पासवर्ड:",
+confirmPassword:"पासवर्ड की पुष्टि करें:",
+type:"उपयोगकर्ता प्रकार:",
+donor:"डोनर",
+patient:"मरीज",
+city:"आपका शहर:",
+blood:"रक्त समूह:",
+wallet:"मेटामास्क पता:",
+regDonor:"डोनर के रूप में पंजीकरण",
+regPatient:"मरीज के रूप में पंजीकरण"
+},
+te:{
+title:"యూజర్ నమోదు",
+name:"పేరు:",
+email:"ఈమెయిల్:",
+password:"పాస్‌వర్డ్:",
+confirmPassword:"పాస్‌వర్డ్ నిర్ధారించండి:",
+type:"వినియోగదారు రకం:",
+donor:"దాత",
+patient:"రోగి",
+city:"మీ నగరం:",
+blood:"రక్త గ్రూప్:",
+wallet:"మెటామాస్క్ చిరునామా:",
+regDonor:"దాతగా నమోదు",
+regPatient:"రోగిగా నమోదు"
+}
+};
+
+function changeLanguage(lang){
+document.getElementById("title").innerText=langData[lang].title;
+document.getElementById("nameLabel").innerText=langData[lang].name;
+document.getElementById("emailLabel").innerText=langData[lang].email;
+document.getElementById("passwordLabel").innerText=langData[lang].password;
+document.getElementById("confirmPasswordLabel").innerText=langData[lang].confirmPassword;
+document.getElementById("typeLabel").innerText=langData[lang].type;
+document.getElementById("donorOption").innerText=langData[lang].donor;
+document.getElementById("patientOption").innerText=langData[lang].patient;
+document.getElementById("cityLabel").innerText=langData[lang].city;
+document.getElementById("bloodLabel").innerText=langData[lang].blood;
+document.getElementById("walletLabel").innerText=langData[lang].wallet;
+document.getElementById("registerDonorBtn").innerText=langData[lang].regDonor;
+document.getElementById("registerPatientBtn").innerText=langData[lang].regPatient;
+}
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+<script src="app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+function validateForm(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!emailPattern.test(email)){alert("Enter valid email address");return false;}
+if(password!==confirmPassword){alert("Password and Confirm Password do not match");return false;}
+if(password.length<4){alert("Password must be at least 4 characters");return false;}
+return true;
+}
+
+const donorBtn=document.getElementById("registerDonorBtn");
+const patientBtn=document.getElementById("registerPatientBtn");
+
+donorBtn.addEventListener("click", function(e){
+if(!validateForm()){e.stopImmediatePropagation();return;}
+}, true);
+
+patientBtn.addEventListener("click", function(e){
+if(!validateForm()){e.stopImmediatePropagation();return;}
+}, true);
+});
+</script>
+
+<script>
+
+// send registration data to backend MongoDB instead of localStorage
+async function saveToBackend(userType) {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const wallet = document.getElementById("walletAddress").value;
+
+  try {
+    const resp = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, wallet, userType }),
+    });
+    const data = await resp.json();
+    if (data.success) {
+      alert("Registration successful");
+    } else {
+      alert("Registration failed: " + (data.error || "unknown"));
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error connecting to server");
+  }
+}
+
+// keep existing click handlers but call the new function
+// the inline onclick attributes ('registerDonor()', etc.) still run for blockchain logic
+document.getElementById("registerDonorBtn").addEventListener("click", function () {
+  saveToBackend("Donor");
+});
+
+document.getElementById("registerPatientBtn").addEventListener("click", function () {
+  saveToBackend("Patient");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donated Blood Dashboard</title>
+  <link rel="stylesheet" href="./assets/css/index.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #004d4d;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-y: auto;
+      background-image: url('https://media.istockphoto.com/id/1307735237/photo/young-male-donor-donating-blood.jpg?s=612x612&w=0&k=20&c=ZemA7-MQ2c9ty5ZKGmTM_vEUGdgZrrGFQS3smtX4rEQ=');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      gap: 20px;
+    }
+
+    h1, h2, p {
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      margin: 10px;
+      width: 80%;
+      max-width: 500px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .card-content h2, .card-content p, .card-content ul, .card-content li {
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #006666;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #004d4d;
+      transform: scale(1.05);
+    }
+
+    ul {
+      padding-left: 0;
+      list-style: none;
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 5px;
+      padding: 5px 0;
+    }
+
+    #langSelect{
+      position:absolute;
+      top:20px;
+      right:20px;
+      padding:6px 10px;
+      border-radius:6px;
+      border:none;
+    }
+  </style>
+</head>
+
+<body class="section hero">
+
+  <select id="langSelect" onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="te">Telugu</option>
+  </select>
+
+  <h1 id="mainTitle" class="headline-md hero-title" style="margin-top: 20px;">
+    Donated Blood Dashboard
+  </h1>
+
+  <div class="card card-content">
+    <div>
+      <h2 id="totalTitle" style="margin-top: 0;">Total Blood Donated:</h2>
+      <p id="totalBloodDonated">Loading...</p>
+    </div>
+
+    <div>
+      <h2 id="inventoryTitle">Blood Inventory by Type:</h2>
+      <ul id="bloodInventoryList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const langData={
+      en:{
+        title:"Donated Blood Dashboard",
+        total:"Total Blood Donated:",
+        inventory:"Blood Inventory by Type:"
+      },
+      hi:{
+        title:"दान किया गया रक्त डैशबोर्ड",
+        total:"कुल दान किया गया रक्त:",
+        inventory:"रक्त प्रकार अनुसार भंडार:"
+      },
+      te:{
+        title:"దానం చేసిన రక్త డాష్‌బోర్డ్",
+        total:"మొత్తం దానం చేసిన రక్తం:",
+        inventory:"రక్త గ్రూప్ వారీగా నిల్వ:"
+      }
+    };
+
+    function changeLanguage(lang){
+      document.getElementById("mainTitle").innerText=langData[lang].title;
+      document.getElementById("totalTitle").innerText=langData[lang].total;
+      document.getElementById("inventoryTitle").innerText=langData[lang].inventory;
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

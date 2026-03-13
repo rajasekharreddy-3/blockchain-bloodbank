@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Bank Management System - Patient Dashboard</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-image: url('https://t3.ftcdn.net/jpg/02/42/21/66/240_F_242216629_qQU7iZdKW9u2xNLKUnL8kTN2RZ9ujoxQ.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+        width: 100vw;
+        overflow-y: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+      }
+
+      #header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-top: 20px;
+      }
+
+      #container {
+        max-width: 500px;
+        width: 90%;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #b71c1c;
+        text-transform: uppercase;
+        margin-top: 0;
+      }
+
+      h2.blood-requests {
+        color: var(--midnight-green);
+        text-align: center;
+      }
+
+      h2.responses {
+        color: var(--verdigris);
+        text-align: center;
+      }
+
+      ul {
+        list-style: none;
+        padding: 10px;
+        margin: 0;
+      }
+
+      li {
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      #patientActions {
+  text-align: center;
+  margin-top: 20px;
+  padding-bottom: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+
+      button {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 15px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        margin-top: 10px;
+      }
+
+      button:hover,
+      button:active {
+        background-color: #a0456f;
+        transform: scale(1.05);
+      }
+
+      #langSelect{
+        position:absolute;
+        top:20px;
+        right:20px;
+        padding:6px 10px;
+        border-radius:6px;
+        border:none;
+      }
+    </style>
+  </head>
+
+  <body class="section hero">
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="te">Telugu</option>
+    </select>
+
+    <div id="header">
+      <h1 id="welcomeTitle" style="color: white" class="headline-md hero-title">
+        Welcome, Patient!
+      </h1>
+    </div>
+
+    <div id="container">
+      <div id="blood-requests-list-for-patient">
+        <h2 id="pendingTitle" class="blood-requests hero-title">
+          Your Pending Blood Requests
+        </h2>
+        <ul id="bloodRequestsListPatient"></ul>
+      </div>
+
+      <div id="patientDashboard">
+        <h2 id="responseTitle" class="responses">
+          Responses to Your Blood Requests
+        </h2>
+        <ul id="patientResponsesList"></ul>
+      </div>
+    </div>
+
+    <div id="patientActions">
+      <h2 id="requestText" style="color: white" class="headline-sm hero-title">
+        Press the Button to Request Blood
+      </h2>
+
+      <button
+        id="requestButton"
+        class="btn has-before title-lg"
+        style="background-color: var(--verdigris); justify-content: center;"
+      >
+        Request Blood
+      </button>
+
+     <!-- <button id="deleteBtn" onclick="deleteAllRequests()" 
+style="background:red;color:white;padding:10px;border:none;border-radius:5px">
+Delete All Requests
+</button> -->
+
+
+    </div>
+
+    <script>
+const langData={
+  en:{
+    welcome:"Welcome, Patient!",
+    pending:"Your Pending Blood Requests",
+    responses:"Responses to Your Blood Requests",
+    press:"Press the Button to Request Blood",
+    request:"Request Blood",
+    delete:"Delete All Requests"
+  },
+  hi:{
+    welcome:"स्वागत है, मरीज!",
+    pending:"आपके लंबित रक्त अनुरोध",
+    responses:"आपके रक्त अनुरोधों के उत्तर",
+    press:"रक्त अनुरोध करने के लिए बटन दबाएँ",
+    request:"रक्त अनुरोध करें",
+    delete:"सभी अनुरोध हटाएं"
+  },
+  te:{
+    welcome:"స్వాగతం రోగి!",
+    pending:"మీ పెండింగ్ రక్త అభ్యర్థనలు",
+    responses:"మీ రక్త అభ్యర్థనలకు స్పందనలు",
+    press:"రక్తం కోసం అభ్యర్థించడానికి బటన్ నొక్కండి",
+    request:"రక్తం అభ్యర్థించండి",
+    delete:"అన్ని అభ్యర్థనలు తొలగించండి"
+  }
+};
+
+function changeLanguage(lang){
+  document.getElementById("welcomeTitle").innerText = langData[lang].welcome;
+  document.getElementById("pendingTitle").innerText = langData[lang].pending;
+  document.getElementById("responseTitle").innerText = langData[lang].responses;
+  document.getElementById("requestText").innerText = langData[lang].press;
+  document.getElementById("requestButton").innerText = langData[lang].request;
+  document.getElementById("deleteBtn").innerText = langData[lang].delete;
+}
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+document.getElementById("requestButton").onclick = async function () {
+
+  if(typeof requestBlood !== "function"){
+    alert("requestBlood function not loaded. Check app.js link");
+    return;
+  }
+
+  try{
+    if(typeof window.ethereum === "undefined"){
+      alert("Please install MetaMask");
+      return;
+    }
+
+    await window.ethereum.request({ method: 'eth_requestAccounts' });
+
+    requestBlood(); // call main function
+
+  }catch(err){
+    console.log(err);
+    alert("MetaMask connection failed");
+  }
+};
+</script>
+
+
+    
+
+  </body>
+</html>

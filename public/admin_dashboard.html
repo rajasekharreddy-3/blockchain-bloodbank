@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Bank Management System - Admin Dashboard</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        min-height: 100vh;
+        overflow-y: auto;
+        width: 100vw;
+
+        /* BACKGROUND ADDED */
+        background-image: url('https://t4.ftcdn.net/jpg/02/61/10/11/240_F_261101169_KJbzlArgd7aPsBRmpSxmI0LRl6EzD0RN.jpghttps://t4.ftcdn.net/jpg/12/04/35/31/240_F_1204353169_p6sAOD8GxjVqCrt0KVUMSYvxQhsHem3h.jpghttps://t3.ftcdn.net/jpg/07/55/29/38/240_F_755293825_EZzJKog0PCURD1DvrHsuC9VQA5TioRlN.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      h1 {
+        color: #3498db;
+        font-weight: bold;
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        padding: 10px;
+      }
+
+      p {
+        color: #555;
+        font-size: 1.2em;
+        margin-bottom: 20px;
+        padding: 10px;
+      }
+
+      #adminMessages,
+      #registeredUsers,
+      #BloodRequestsListForAdmin,
+      #bloodInventorySection,
+      div {
+        margin: 20px;
+        padding: 10px;
+        background-color: whitesmoke;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(43, 42, 42, 0.1);
+      }
+
+      button {
+        background-color: #3498db;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      button:hover {
+        background-color: #fb2111;
+      }
+
+      ul { list-style-type: none; padding: 0; }
+      li {
+        margin: 5px 0;
+        padding: 8px;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        background-color: #f9f9f9;
+      }
+
+      #donorsList img {
+        max-width: 100px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+      }
+
+      #registeredUsers {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      #donorsList, #patientsList {
+        flex: 1;
+        margin: 10px;
+        background-color: #e6f7ff;
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      #patientsList {
+        background-color: #fff0f5;
+      }
+
+      h3 { color: #2c3e50; }
+      #donorsList li, #patientsList li, #bloodInventoryList li, #bloodRequestsListAdmin li {
+        color: #333;
+      }
+
+      #langSelect {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="section hero"
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+    "
+  >
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="te">Telugu</option>
+    </select>
+
+    <h1 id="dashboardTitle" style="color: rgb(18, 1, 1); padding: 10px; margin-bottom: 0px">
+      Admin Dashboard
+    </h1>
+
+    <p id="welcomeText" style="color: #333;">Welcome, Admin!</p>
+
+    <div id="adminMessages" class="headline-sm hero-title"
+      style="width: 80vw; margin-top: 0px; margin-bottom: 0px; color: var(--midnight-green);">
+      <h2 id="adminMsgTitle" style="padding-top: 10px; padding-bottom: 10px">Admin Messages</h2>
+      <ul id="adminMessageList"></ul>
+    </div>
+
+    <div id="registeredUsers" style="width: 80vw; margin-bottom: 0px;">
+      <h2 id="registeredUsersTitle">Registered Users</h2>
+
+      <div id="donorsList">
+        <h3 id="donorTitle">Registered Donors</h3>
+        <ul id="donorsDetailsList"></ul>
+      </div>
+
+      <div id="patientsList">
+        <h3 id="patientTitle">Registered Patients</h3>
+        <ul id="patientsDetailsList"></ul>
+      </div>
+    </div>
+
+    <div id="bloodInventorySection" style="width: 80vw;">
+        <h2 id="inventoryTitle" style="color: #2c3e50;">Blood Inventory Overview</h2>
+        <p id="totalBloodDonated" style="color: #2c3e50; font-weight: bold;"></p>
+        <h3 id="inventoryTypeTitle">Blood Inventory by Type</h3>
+        <ul id="bloodInventoryList"></ul>
+    </div>
+
+    <div id="BloodRequestsListForAdmin" style="width: 80vw;">
+      <h2 id="requestTitle" style="width: 80vw; color: #2c3e50; font-size: larger">
+        Blood Requests Made By Patients
+      </h2>
+      <ul style="background-color: whitesmoke; padding: 10px; border-radius: 8px;"
+        id="bloodRequestsListAdmin"></ul>
+    </div>
+
+    <div style="width: 80vw; display: flex; flex-direction: row; justify-content: center; align-items: center; padding-top: 20px; padding-bottom: 20px;">
+      <h2 id="adminActionTitle" style="margin-left: 0px; color: white;">Admin Actions</h2>
+
+      <button class="btn has-before title-lg"
+        style="background-color: var(--verdigris); padding: 10px 30px; margin-left: 50px; margin-right: 10px;"
+        onclick="respondToRequest()"
+        id="respondBtn">
+        Respond to Requests
+      </button>
+
+      <button class="btn has-before title-lg"
+        style="background-color: var(--verdigris); padding: 10px 30px; margin-left: 10px;"
+        onclick="grantUserPermission()"
+        id="grantBtn">
+        Grant User Permission
+      </button>
+    </div>
+
+    <script>
+      const langData = {
+        en:{
+          dashboard:"Admin Dashboard",
+          welcome:"Welcome, Admin!",
+          adminMessages:"Admin Messages",
+          users:"Registered Users",
+          donors:"Registered Donors",
+          patients:"Registered Patients",
+          inventory:"Blood Inventory Overview",
+          inventoryType:"Blood Inventory by Type",
+          requests:"Blood Requests Made By Patients",
+          actions:"Admin Actions",
+          respond:"Respond to Requests",
+          grant:"Grant User Permission"
+        },
+        hi:{
+          dashboard:"एडमिन डैशबोर्ड",
+          welcome:"स्वागत है, एडमिन!",
+          adminMessages:"एडमिन संदेश",
+          users:"पंजीकृत उपयोगकर्ता",
+          donors:"पंजीकृत डोनर",
+          patients:"पंजीकृत मरीज",
+          inventory:"रक्त भंडार अवलोकन",
+          inventoryType:"रक्त प्रकार अनुसार भंडार",
+          requests:"मरीजों द्वारा रक्त अनुरोध",
+          actions:"एडमिन कार्य",
+          respond:"अनुरोध का उत्तर दें",
+          grant:"उपयोगकर्ता अनुमति दें"
+        },
+        te:{
+          dashboard:"అడ్మిన్ డాష్‌బోర్డ్",
+          welcome:"స్వాగతం అడ్మిన్!",
+          adminMessages:"అడ్మిన్ సందేశాలు",
+          users:"నమోదైన వినియోగదారులు",
+          donors:"నమోదైన దాతలు",
+          patients:"నమోదైన రోగులు",
+          inventory:"రక్త నిల్వ అవలోకనం",
+          inventoryType:"రక్త గ్రూప్ వారీగా నిల్వ",
+          requests:"రోగుల రక్త అభ్యర్థనలు",
+          actions:"అడ్మిన్ చర్యలు",
+          respond:"అభ్యర్థనలకు స్పందించండి",
+          grant:"అనుమతి ఇవ్వండి"
+        }
+      };
+
+      function changeLanguage(lang){
+        document.getElementById("dashboardTitle").innerText = langData[lang].dashboard;
+        document.getElementById("welcomeText").innerText = langData[lang].welcome;
+        document.getElementById("adminMsgTitle").innerText = langData[lang].adminMessages;
+        document.getElementById("registeredUsersTitle").innerText = langData[lang].users;
+        document.getElementById("donorTitle").innerText = langData[lang].donors;
+        document.getElementById("patientTitle").innerText = langData[lang].patients;
+        document.getElementById("inventoryTitle").innerText = langData[lang].inventory;
+        document.getElementById("inventoryTypeTitle").innerText = langData[lang].inventoryType;
+        document.getElementById("requestTitle").innerText = langData[lang].requests;
+        document.getElementById("adminActionTitle").innerText = langData[lang].actions;
+        document.getElementById("respondBtn").innerText = langData[lang].respond;
+        document.getElementById("grantBtn").innerText = langData[lang].grant;
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

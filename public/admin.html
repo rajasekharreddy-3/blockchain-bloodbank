@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Bank Management System - Admin Login</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-image: url("https://t4.ftcdn.net/jpg/05/70/16/21/360_F_570162197_AhUsLTq5ldiZRb1OLETPQDn7Apokj0i2.webp");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        backdrop-filter: blur(4px);
+      }
+
+      h1 {
+        text-align: center;
+        font-weight: bold;
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      form {
+        background-color: rgba(255, 255, 255, 0.8);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #3498db;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #2980b9;
+      }
+
+      #langSelect {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="section hero"
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+    "
+  >
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="te">Telugu</option>
+    </select>
+
+    <h1 id="loginTitle" style="color: white; margin-top: 170px" class="headline-md hero-title">
+      Admin Login
+    </h1>
+
+    <form id="adminLoginForm">
+      <label id="adminLabel" for="adminAddress">Admin Address:</label>
+
+      <input
+        style="border: 1px solid black"
+        type="password"
+        id="adminAddress"
+        required
+      />
+
+      <button
+        id="loginBtn"
+        class="btn has-before title-lg"
+        style="background-color: var(--midnight-green); justify-content: center"
+        type="button"
+        onclick="adminLogin()"
+      >
+        Login
+      </button>
+    </form>
+
+    <script>
+      const langData = {
+        en:{
+          title:"Admin Login",
+          address:"Admin Address:",
+          login:"Login"
+        },
+        hi:{
+          title:"एडमिन लॉगिन",
+          address:"एडमिन पता:",
+          login:"लॉगिन"
+        },
+        te:{
+          title:"అడ్మిన్ లాగిన్",
+          address:"అడ్మిన్ అడ్రస్:",
+          login:"లాగిన్"
+        }
+      };
+
+      function changeLanguage(lang){
+        document.getElementById("loginTitle").innerText = langData[lang].title;
+        document.getElementById("adminLabel").innerText = langData[lang].address;
+        document.getElementById("loginBtn").innerText = langData[lang].login;
+      }
+    </script>
+    <script>
+const allowedAdmin = "0x6A2A8046A434811A5cCf088F1d2B0BdbdC3f799D";
+
+document.getElementById("loginBtn").onclick = function () {
+  const enteredAdmin = document.getElementById("adminAddress").value.trim();
+
+  if (enteredAdmin !== allowedAdmin) {
+    alert("Invalid Admin ID! Login blocked.");
+    return; // stop login if wrong
+  }
+
+  // only if correct ID → continue login
+  if (typeof adminLogin === "function") {
+    adminLogin();
+  }
+};
+</script>
+
+
+    <script src="app.js"></script>
+  </body>
+</html>

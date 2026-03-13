@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Bank Management System - Patient Donar</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+
+        background-image: url('https://media.istockphoto.com/id/184974247/photo/commercial-building.jpg?s=612x612&w=0&k=20&c=eOzycZOVNAdE5nQdfUEIQwxiHsZyZJQFPAv8XoiVUf0=');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      form {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="email"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px 0;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+
+      #langSelect{
+        position:absolute;
+        top:20px;
+        right:20px;
+        padding:6px 10px;
+        border-radius:6px;
+        border:none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="section hero"
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+    "
+  >
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="te">Telugu</option>
+    </select>
+
+    <h1 id="title" style="color: rgb(9, 1, 1)" class="headline-md hero-title">
+      Donor Login
+    </h1>
+
+    <form id="patientLoginForm" style="padding: 20px">
+      <label id="addressLabel" for="donorAddress">Donor Address:</label>
+      <input style="border: 1px solid black" type="password" id="donorAddress" required />
+
+      <label id="emailLabel" for="donorEmail">Donor Email:</label>
+      <input
+        style="border: 1px solid black; border-radius: 4px; padding: 10px"
+        type="email"
+        id="donorEmail"
+        required
+      />
+
+      <label id="passwordLabel" for="donorPassword" style="padding-top: 20px">
+        Donor Password:
+      </label>
+      <input style="border: 1px solid black" type="password" id="donorPassword" required />
+
+      <button
+        class="btn has-before title-lg"
+        style="background-color: var(--midnight-green); justify-content: center"
+        type="button"
+        id="loginButton"
+        
+      >
+        Login
+      </button>
+     <button type="button" id="forgotBtn" onclick="forgotPassword()" 
+style="margin-top:10px;background:#ff9800;">
+Forgot Password?
+</button>
+
+
+    </form>
+
+    <script>
+const langData={
+  en:{
+    title:"Donor Login",
+    address:"Donor Address:",
+    email:"Donor Email:",
+    password:"Donor Password:",
+    login:"Login",
+    forgot:"Forgot Password?"
+  },
+  hi:{
+    title:"डोनर लॉगिन",
+    address:"डोनर पता:",
+    email:"डोनर ईमेल:",
+    password:"डोनर पासवर्ड:",
+    login:"लॉगिन",
+    forgot:"पासवर्ड भूल गए?"
+  },
+  te:{
+    title:"దాత లాగిన్",
+    address:"దాత చిరునామా:",
+    email:"దాత ఇమెయిల్:",
+    password:"దాత పాస్‌వర్డ్:",
+    login:"లాగిన్",
+    forgot:"పాస్‌వర్డ్ మర్చిపోయారా?"
+  }
+};
+
+function changeLanguage(lang){
+  document.getElementById("title").innerText=langData[lang].title;
+  document.getElementById("addressLabel").innerText=langData[lang].address;
+  document.getElementById("emailLabel").innerText=langData[lang].email;
+  document.getElementById("passwordLabel").innerText=langData[lang].password;
+  document.getElementById("loginButton").innerText=langData[lang].login;
+  document.getElementById("forgotBtn").innerText=langData[lang].forgot;
+}
+</script>
+
+<script>
+document.getElementById("loginButton").addEventListener("click", async function () {
+  const enteredAddress = document.getElementById("donorAddress").value.trim();
+  const enteredEmail = document.getElementById("donorEmail").value.trim();
+  const enteredPassword = document.getElementById("donorPassword").value.trim();
+
+  try {
+    const resp = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: enteredEmail,
+        password: enteredPassword,
+        wallet: enteredAddress,
+      }),
+    });
+    if (resp.ok) {
+      alert("Donor Login Successful");
+      window.location.href = "donor_dashboard.html";
+    } else {
+      alert("Wrong details! Enter correct Email, Password and MetaMask Address");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Unable to reach server");
+  }
+});
+</script>
+
+<script>
+async function forgotPassword(){
+  const email = prompt("Enter your registered email:");
+  const wallet = prompt("Enter your MetaMask address:");
+
+  if (!email || !wallet) {
+    alert("Email and wallet are required");
+    return;
+  }
+
+  const newPass = prompt("Enter new password:");
+  const confirmPass = prompt("Confirm new password:");
+  if (newPass !== confirmPass || newPass.length < 4) {
+    alert("Password mismatch or too short");
+    return;
+  }
+
+  try {
+    const resp = await fetch("/api/reset", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, wallet, newPassword: newPass }),
+    });
+    if (resp.ok) {
+      alert("Password reset successful ✅ Now login");
+    } else {
+      alert("Could not reset password");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Server error");
+  }
+}
+</script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Login</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      button {
+        padding: 15px 30px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 0 10px;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+
+      #langSelect{
+        position:absolute;
+        top:20px;
+        right:20px;
+        padding:6px 10px;
+        border-radius:6px;
+        border:none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="section hero"
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+      background-image: url('https://media.istockphoto.com/id/1454794642/photo/empty-corridor-hospital.jpg?s=612x612&w=0&k=20&c=w_c_i1Vfx2XoVXRiHtrPSlzPl5WYU0Uq_8osik9inXA=');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    "
+  >
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="te">Telugu</option>
+    </select>
+
+    <h1 id="mainTitle" style="color: white" class="headline-md hero-title">
+      User Login
+    </h1>
+
+    <div style="display: flex">
+      <button
+        id="patientBtn"
+        onclick="redirectTo('patient_login.html')"
+        class="btn has-before title-lg"
+      >
+        Patient Login
+      </button>
+
+      <button
+        id="donorBtn"
+        onclick="redirectTo('donor_login.html')"
+        class="btn has-before title-lg"
+      >
+        Donor Login
+      </button>
+    </div>
+
+    <script>
+      const langData={
+        en:{
+          title:"User Login",
+          patient:"Patient Login",
+          donor:"Donor Login"
+        },
+        hi:{
+          title:"उपयोगकर्ता लॉगिन",
+          patient:"मरीज लॉगिन",
+          donor:"डोनर लॉगिन"
+        },
+        te:{
+          title:"యూజర్ లాగిన్",
+          patient:"రోగి లాగిన్",
+          donor:"దాత లాగిన్"
+        }
+      };
+
+      function changeLanguage(lang){
+        document.getElementById("mainTitle").innerText=langData[lang].title;
+        document.getElementById("patientBtn").innerText=langData[lang].patient;
+        document.getElementById("donorBtn").innerText=langData[lang].donor;
+      }
+    </script>
+
+    <script src="app.js"></script>
+  </body>
+</html>
